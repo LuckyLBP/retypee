@@ -6,9 +6,6 @@
   <title>OCR PDF – gör skannade sidor sökbara gratis | Retypee</title>
   <meta name="description" content="Gör en skannad PDF sökbar och kopierbar med OCR. Läses i webbläsaren, så filen laddas aldrig upp. Gratis, på svenska och sju andra språk.">
   <link rel="canonical" href="https://retypee.se/ocr-pdf/">
-  <link rel="alternate" hreflang="sv" href="https://retypee.se/ocr-pdf/">
-  <link rel="alternate" hreflang="en" href="https://retypee.se/en/ocr-pdf/">
-  <link rel="alternate" hreflang="x-default" href="https://retypee.se/ocr-pdf/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f6f5f1">
 
@@ -129,6 +126,22 @@
             "@type": "Answer",
             "text": "Nej. Den skannade bilden är kvar som den var och texten ligger osynligt ovanpå."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Hur vet jag om min PDF behöver OCR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Försök markera eller söka efter ett ord. Går det inte, är sidan en bild av text och OCR gör den sökbar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag göra OCR på en PDF gratis utan att ladda upp den?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Läsningen sker i din webbläsare och ditt dokument lämnar aldrig datorn. Bara OCR-motorn och språkfilen hämtas första gången."
+          }
         }
       ]
     },
@@ -198,6 +211,15 @@
         <section>
           <h2>Så fungerar det</h2>
           <p>Sidorna ritas upp som bilder och läses av Tesseract, en känd OCR-motor som körs som WebAssembly direkt i webbläsaren. Orden placeras sedan som osynlig text på exakt samma plats som i bilden. Den skannade bilden finns kvar oförändrad.</p>
+        </section>
+
+        <section>
+          <h2>Är din PDF skannad? Så kollar du</h2>
+          <ul>
+            <li>Öppna filen i din PDF-läsare och försök markera en mening med musen.</li>
+            <li>Går det inte att markera något, eller markeras hela sidan som en bild, är sidan skannad och behöver OCR.</li>
+            <li>Går det att markera och söka med Ctrl+F (Cmd+F på Mac) har filen redan text. Då behövs ingen OCR.</li>
+          </ul>
         </section>
 
         <section>
@@ -289,6 +311,14 @@
           <details>
             <summary>Ändras utseendet på sidorna?</summary>
             <p>Nej. Den skannade bilden är kvar som den var och texten ligger osynligt ovanpå.</p>
+          </details>
+          <details>
+            <summary>Hur vet jag om min PDF behöver OCR?</summary>
+            <p>Försök markera eller söka efter ett ord. Går det inte, är sidan en bild av text och OCR gör den sökbar.</p>
+          </details>
+          <details>
+            <summary>Kan jag göra OCR på en PDF gratis utan att ladda upp den?</summary>
+            <p>Ja. Läsningen sker i din webbläsare och ditt dokument lämnar aldrig datorn. Bara OCR-motorn och språkfilen hämtas första gången.</p>
           </details>
         </section>
 

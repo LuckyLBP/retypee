@@ -8,6 +8,17 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "retypee.vercel.app"
+        }
+      ],
+      "destination": "https://retypee.se/$1",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

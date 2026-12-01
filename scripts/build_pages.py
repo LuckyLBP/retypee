@@ -208,9 +208,11 @@ def sitemap(ids):
     urls = []
     for pid in ids:
         for lang in LANGS:
+            if not R.indexable(pid, lang):
+                continue        # noindex pages stay out of the sitemap
             alts = "".join(
                 f'\n    <xhtml:link rel="alternate" hreflang="{a}" href="{R.url(pid, a)}"/>' for a in LANGS
-            ) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{R.url(pid, "sv")}"/>'
+            ) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{R.url(pid, "sv")}"/>' if R.indexable(pid, "en") else ""
             prio = "1.0" if (pid == "home" and lang == "sv") else ("0.8" if pid in ("home", "tools") else "0.6")
             urls.append(f"  <url>\n    <loc>{R.url(pid, lang)}</loc>{alts}\n    <lastmod>{R.LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n  </url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n'
@@ -239,8 +241,14 @@ def llms_txt(ids):
 
 
 def redirects(ids):
-    """English-language browsers landing on a Swedish page go to its English twin (?lang=sv opts out)."""
-    rules = []
+    """English-language browsers landing on a Swedish page go to its English twin (?lang=sv opts out).
+    The first rule sends the old retypee.vercel.app host to the real domain so Google sees one site."""
+    rules = [{
+        "source": "/(.*)",
+        "has": [{"type": "host", "value": "retypee.vercel.app"}],
+        "destination": "https://retypee.se/$1",
+        "permanent": True,
+    }]
     for pid in ids:
         rules.append({
             "source": R.path(pid, "sv"),

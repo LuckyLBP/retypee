@@ -1,7 +1,7 @@
 """Every page on the site, its URL in each language, and where it sits in the menu."""
 
 BASE = "https://retypee.se"
-LASTMOD = "2026-10-19"          # bump when page content changes (it feeds sitemap.xml)
+LASTMOD = "2026-11-18"          # bump when page content changes (it feeds sitemap.xml)
 
 # id -> (kind, slug_sv, slug_en, libs)
 #   kind "editor": the full editor (web/app.js) with its own landing copy
@@ -72,6 +72,17 @@ CATEGORIES = [
 MENU_HIDDEN = {"common"}
 
 OUTPUT_ORDER = list(PAGES)
+
+# English pages Google may index. The rest of /en/ stays reachable (language switch, English
+# browsers) but is `noindex` and left out of the sitemap while the domain has no authority:
+# dozens of near-identical English tool pages on a new site make Google drop pages instead of
+# keeping the strong ones. Every Swedish page is always indexable. Widen this set as links arrive.
+INDEXED_EN = {"home", "tools", "change-text", "replace-text", "no-upload", "invoice",
+              "redact", "metadata", "add-blank", "booklet"}
+
+
+def indexable(pid, lang):
+    return lang == "sv" or pid in INDEXED_EN
 
 # Icons: Lucide (https://lucide.dev, ISC licence), fetched at this version into web/icons.svg by scripts/fetch_icons.py.
 LUCIDE = "1.52.0"

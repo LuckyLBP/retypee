@@ -110,17 +110,20 @@ def head(pid, lang, c):
     og_desc = c.get("og_desc") or c["desc"]
     og_title = c.get("og_title") or c["title"].split(" | ")[0]
     img = og_image(lang)
-    css = f'  <link rel="stylesheet" href="{asset("styles.css")}">\n' + ('' if kind == "editor" else f'  <link rel="stylesheet" href="{asset("tools.css")}">\n')
+    robots = "index, follow" if R.indexable(pid, lang) else "noindex, follow"
+    # hreflang pairs only make sense when both versions may be indexed.
+    hreflang = "" if not R.indexable(pid, "en") else (
+        f'  <link rel="alternate" hreflang="sv" href="{R.url(pid, "sv")}">\n'
+        f'  <link rel="alternate" hreflang="en" href="{R.url(pid, "en")}">\n'
+        f'  <link rel="alternate" hreflang="x-default" href="{R.url(pid, "sv")}">\n')
+    css =f'  <link rel="stylesheet" href="{asset("styles.css")}">\n' + ('' if kind == "editor" else f'  <link rel="stylesheet" href="{asset("tools.css")}">\n')
     return f'''<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(c["title"])}</title>
   <meta name="description" content="{esc(c["desc"])}">
   <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="sv" href="{R.url(pid, "sv")}">
-  <link rel="alternate" hreflang="en" href="{R.url(pid, "en")}">
-  <link rel="alternate" hreflang="x-default" href="{R.url(pid, "sv")}">
-  <meta name="robots" content="index, follow">
+{hreflang}  <meta name="robots" content="{robots}">
   <meta name="theme-color" content="#f6f5f1">
 
   <meta property="og:type" content="website">
